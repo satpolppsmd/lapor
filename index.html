@@ -614,7 +614,7 @@ $('formCek').addEventListener('submit', function (e) {
         '<dl><dt>Tanggal masuk</dt><dd>' + escC(tglC(r.masuk)) + '</dd><dt>Kategori</dt><dd>' + escC(r.kategori || '–') + '</dd>' +
         '<dt>Lokasi</dt><dd>' + escC([r.desa ? 'Desa/Kel. ' + r.desa : '', r.kecamatan ? 'Kec. ' + r.kecamatan : ''].filter(String).join(', ') || '–') + '</dd>' +
         '<dt>Pembaruan terakhir</dt><dd>' + escC(tglC(r.diperbarui)) + '</dd>' + (r.alasan ? '<dt>Alasan</dt><dd>' + escC(r.alasan) + '</dd>' : '') + '</dl>' +
-        '<div class="pesan">' + escC(PSN[r.status] || '') + '</div>';
+        '<div class="pesan">' + escC(r.pesan || PSN[r.status] || '') + '</div>';
       $('cHasil').style.display = 'block';
     }).catch(function (err) { g.textContent = err.message; g.classList.add('on'); })
     .then(function () { b.disabled = false; b.textContent = 'Cek status'; });
